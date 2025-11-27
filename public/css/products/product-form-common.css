@@ -1,0 +1,9 @@
+/* Product Form Common Styles */
+.breadcrumb-item+.breadcrumb-item::before {
+    content: "›";
+    font-size: 1.2rem;
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}

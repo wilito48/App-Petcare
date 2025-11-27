@@ -1,0 +1,113 @@
+/* New Pet Page Styles */
+.pet-page-header {
+    background: linear-gradient(110deg, #ede9fe 0%, #e0e7ff 36%, #fce7f3 98%);
+    border-radius: 1.35em;
+    padding: 2.3rem 1.6rem 1.3rem 1.7rem;
+    margin-bottom: 1.3em;
+    box-shadow: 0 2px 16px #818cf830;
+    position: relative;
+    overflow: hidden;
+}
+
+.pet-page-header-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.7em;
+    position: relative;
+    z-index: 2;
+}
+
+.pet-page-header-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72em;
+    align-items: center;
+    min-width: 56px;
+}
+
+.pet-page-header-icon {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 3px 14px #818cf87b);
+    background: #fff;
+    border-radius: 1.25em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 7px #8b5cf620;
+    margin-bottom: .23em;
+}
+
+.pet-page-header-titles {
+    display: flex;
+    flex-direction: column;
+    gap: .25em;
+}
+
+.pet-page-header-title {
+    font-size: 2.07rem;
+    font-weight: 900;
+    color: #28283a;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.025em;
+    line-height: 1.13;
+    display: flex;
+    align-items: center;
+    gap: .47em;
+}
+
+.pet-page-header-title .slash {
+    color: #a78bfa;
+    font-size: 1.4em;
+    font-weight: 700;
+    margin: 0 .39em 0 .17em;
+    opacity: .65;
+}
+
+.pet-page-header-subtitle {
+    font-size: 1.07em;
+    color: #6d28d9;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.33;
+    text-shadow: 0 .5px 0 #fff5;
+}
+
+@media (max-width: 900px) {
+    .pet-page-header-main {
+        gap: 1.12em;
+    }
+
+    .pet-page-header-titles .pet-page-header-title {
+        font-size: 1.6rem;
+    }
+
+    .pet-page-header {
+        padding: 1.14rem .8rem 1.05rem 1.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .pet-page-header {
+        padding: 1em .45em 1em .55em;
+    }
+
+    .pet-page-header-main {
+        flex-direction: column;
+        gap: 1em;
+        align-items: flex-start;
+    }
+
+    .pet-page-header-title {
+        font-size: 1.11rem;
+    }
+
+    .pet-page-header-subtitle {
+        font-size: .93em;
+    }
+
+    .pet-page-header-icon {
+        width: 39px;
+        height: 39px;
+    }
+}

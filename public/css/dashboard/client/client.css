@@ -1,0 +1,120 @@
+/* ============================================
+   CLIENT DASHBOARD SPECIFIC STYLES
+   ============================================ */
+
+/* Gradiente del header del cliente */
+.client-dashboard .dashboard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Tarjetas de mascotas */
+.pet-card-mini {
+    background: #fff;
+    border-radius: 12px;
+    border: 2px solid #f0f0f0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.pet-card-mini:hover {
+    transform: translateX(5px);
+    border-color: #667eea;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.15);
+}
+
+/* Tarjetas de citas */
+.appointment-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 2px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.appointment-card:hover {
+    border-color: #667eea;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+}
+
+.appointment-date {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.75rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 60px;
+}
+
+/* Widget del clima personalizado */
+.weather-widget {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 767px) {
+    .pet-card-mini {
+        padding: 0.75rem !important;
+    }
+
+    .pet-card-mini h6 {
+        font-size: 0.95rem;
+    }
+
+    .pet-card-mini small {
+        font-size: 0.75rem;
+    }
+
+    .appointment-card {
+        padding: 0.75rem !important;
+    }
+
+    .appointment-date {
+        min-width: 50px;
+        padding: 0.5rem;
+    }
+
+    .appointment-date div {
+        font-size: 1.25rem !important;
+    }
+
+    .appointment-card h6 {
+        font-size: 0.95rem;
+    }
+
+    .appointment-card small {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .pet-card-mini {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem !important;
+    }
+
+    .pet-card-mini img {
+        margin: 0 auto 0.75rem !important;
+    }
+
+    .pet-card-mini .flex-grow-1 {
+        text-align: center;
+    }
+
+    .pet-card-mini h6 {
+        font-size: 0.9rem;
+    }
+
+    .appointment-card {
+        flex-direction: column;
+        align-items: flex-start !important;
+        padding: 1rem !important;
+    }
+
+    .appointment-date {
+        margin-bottom: 0.75rem;
+        margin-right: 0 !important;
+    }
+}

@@ -1,0 +1,225 @@
+/* myAdoptions.css — Responsive refresh */
+.my-adoptions {
+  --paper:     #fffaf7;
+  --ink:       #2f2a24;
+  --muted:     #7b6e64;
+  --brand-100: #efe7dc;
+  --focus:     0 0 0 3px rgba(200,162,106,.35);
+  --shadow-1:  0 4px 12px rgba(0,0,0,.06);
+  --shadow-2:  0 8px 18px rgba(0,0,0,.08);
+}
+
+/* ---------- Title ---------- */
+.my-adoptions .page-title {
+  font-weight: 800;
+  font-size: 1.2rem;        /* base móvil */
+  margin: 0;
+  color: #5a4634;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+@media (min-width: 576px) {
+  .my-adoptions .page-title { font-size: 1.25rem; }
+}
+@media (min-width: 992px) {
+  .my-adoptions .page-title { font-size: 1.35rem; }
+}
+
+/* ---------- Card base ---------- */
+.my-adoptions .adoption-card {
+  border: none;
+  border-radius: .9rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+  background: #fff;
+  transition: transform .15s ease, box-shadow .15s ease;
+  display: flex;
+  flex-direction: column;
+}
+@media (hover:hover) {
+  .my-adoptions .adoption-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+/* ---------- Media frame (aspect ratio por breakpoint) ---------- */
+.my-adoptions .media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;          /* móvil: cuadrado compacto */
+  background: #f4efe8;          /* placeholder mientras carga */
+  overflow: hidden;
+}
+@media (min-width: 768px) {      /* tablet */
+  .my-adoptions .media-frame { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 1200px) {     /* desktop grande */
+  .my-adoptions .media-frame { aspect-ratio: 16 / 10; }
+}
+
+/* Fallback para navegadores sin aspect-ratio */
+@supports not (aspect-ratio: 1) {
+  .my-adoptions .media-frame::before {
+    content: "";
+    display: block;
+    padding-top: 100%;  /* 1:1 por defecto */
+  }
+  @media (min-width: 768px) {
+    .my-adoptions .media-frame::before { padding-top: 75%; }  /* 4:3 */
+  }
+  @media (min-width: 1200px) {
+    .my-adoptions .media-frame::before { padding-top: 62.5%; }/* 16:10 */
+  }
+}
+
+/* Imagen de portada */
+.my-adoptions .pet-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: translateZ(0);      /* evita micro artifacts en algunos navegadores */
+}
+
+/* Overlay sutil para legibilidad / look */
+.my-adoptions .media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.00) 0%,
+    rgba(0,0,0,0.03) 60%,
+    rgba(0,0,0,0.06) 100%
+  );
+}
+
+/* ---------- Card body ---------- */
+.my-adoptions .card-body {
+  padding: .8rem .9rem;     /* móvil */
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 576px) {
+  .my-adoptions .card-body { padding: .9rem 1rem; }
+}
+@media (min-width: 1200px) {
+  .my-adoptions .card-body { padding: 1rem 1.05rem; }
+}
+
+/* Título de tarjeta: clamp para nombres largos */
+.my-adoptions .card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: .25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;  /* Agrega esta línea */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 576px) { .my-adoptions .card-title { font-size: 1.05rem; } }
+@media (min-width: 992px)  { .my-adoptions .card-title { font-size: 1.1rem; } }
+
+/* Raza/otros: clamp a 1 línea para que no rompa la altura */
+.my-adoptions .card-body .text-secondary.small {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  display: -ms-flexbox;
+  -ms-line-clamp: 1;
+  -ms-box-orient: vertical;
+  line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Badges y textos ---------- */
+.my-adoptions .badge-info {
+  background: #c8e1f1;
+  color: #174a67;
+  font-weight: 600;
+}
+.my-adoptions .badge-warning { background: #ffe4a6; color: #4a3c14; }
+.my-adoptions .badge-success { background: #cfe9dd; color: #204b38; }
+.my-adoptions .badge-danger  { background: #f5c7bf; color: #6a2a21; }
+
+.my-adoptions .badge {
+  border-radius: .5rem;
+  padding: .35rem .5rem;
+  font-size: .75rem;
+}
+@media (min-width: 576px) {
+  .my-adoptions .badge { font-size: .78rem; }
+}
+@media (min-width: 992px) {
+  .my-adoptions .badge { font-size: .8rem; }
+}
+
+/* ---------- Alertas internas ---------- */
+.my-adoptions .alert { border-radius: .6rem; }
+.my-adoptions .alert-warning {
+  background: #fff4d6;
+  border: 1px solid #ffe7ad;
+  color: #7a5a1b;
+}
+
+/* ---------- Botones ---------- */
+.my-adoptions .btn.btn-info.btn-sm {
+  border-radius: .6rem;
+  font-weight: 700;
+  padding: .5rem .85rem;
+  width: 100%;             /* móvil: full width */
+}
+@media (min-width: 576px) {
+  .my-adoptions .btn.btn-info.btn-sm { width: auto; }
+}
+
+/* ---------- Accesibilidad ---------- */
+.my-adoptions a:focus-visible,
+.my-adoptions button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Reduce animaciones si el usuario lo pide */
+@media (prefers-reduced-motion: reduce) {
+  .my-adoptions .adoption-card {
+    transition: none;
+  }
+}
+
+/* ---------- Responsive refinements ---------- */
+/* Mejora separación vertical en móviles */
+@media (max-width: 575.98px) {
+  .my-adoptions .mb-4 { margin-bottom: 1.1rem !important; }
+}
+
+/* Mantén columnas bien balanceadas en tablets/desktops (ya ayudas con col-*) */
+/* Si ves saltos raros por alturas distintas, puedes limitar la altura del body: */
+/*
+.my-adoptions .adoption-card .card-body { min-height: 235px; }
+@media (min-width: 992px) { .my-adoptions .adoption-card .card-body { min-height: 215px; } }
+*/
+
+/* Fade-in de imágenes al cargar */
+.my-adoptions .pet-cover { opacity: 0; transition: opacity .3s ease; }
+.my-adoptions .pet-cover.is-loaded { opacity: 1; }
+
+
+/* Señal visual durante cancelación */
+.adoption-col.is-cancelling { opacity: .6; pointer-events: none; }
+
+/* Fade-in de imágenes (ya lo tenías, lo dejo aquí para asegurar) */
+.my-adoptions .pet-cover { opacity:0; transition:opacity .3s ease; }
+.my-adoptions .pet-cover.is-loaded { opacity:1; }
+
+
+

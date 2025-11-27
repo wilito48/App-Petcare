@@ -1,0 +1,146 @@
+/* Treatment Show Styles */
+.treatment-header-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.4);
+    transition: all 0.3s ease;
+}
+
+.treatment-header-icon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(78, 115, 223, 0.5);
+}
+
+.badge-custom {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+}
+
+.badge-custom:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.metric-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e3e6f0;
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+    border-color: transparent;
+}
+
+.metric-icon-wrapper {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover .metric-icon-wrapper {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.info-table tr {
+    border-bottom: 1px solid #f3f3f3;
+    transition: background-color 0.2s ease;
+}
+
+.info-table tr:hover {
+    background-color: #f8f9fc;
+}
+
+.info-table tr:last-child {
+    border-bottom: none;
+}
+
+.info-table td {
+    padding: 1rem 0.75rem;
+}
+
+.card-elegant {
+    border: none;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.card-header-elegant {
+    background: linear-gradient(135deg, #f8f9fc 0%, #ffffff 100%);
+    border-bottom: 3px solid #e3e6f0;
+    position: relative;
+}
+
+.card-header-elegant::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #4e73df, #36b9cc);
+}
+
+.description-box {
+    background: linear-gradient(135deg, #f8f9fc 0%, #ffffff 100%);
+    border-left: 4px solid #4e73df;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.description-box:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateX(3px);
+}
+
+.empty-state {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.empty-state:hover {
+    opacity: 1;
+}
+
+.btn-custom {
+    transition: all 0.3s ease;
+    border-radius: 0.35rem;
+    font-weight: 600;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.info-icon {
+    width: 22px;
+    text-align: center;
+    opacity: 0.6;
+}

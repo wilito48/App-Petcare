@@ -1,0 +1,348 @@
+:root {
+  --mint: #10b981;
+  --mint-dark: #059669;
+  --mint-light: #34d399;
+  --shadow-xs: 0 1.5px 5px rgba(16,185,129,0.06);
+  --shadow-sm: 0 2px 8px rgba(16,185,129,0.11);
+  --shadow-md: 0 4px 16px rgba(16,185,129,0.14), 0 1.5px 7px rgba(0,0,0,0.09);
+  --radius: 1.2rem;
+  --radius-input: .8rem;
+  --radius-btn: 3em;
+  --neutral: #222a24;
+  --neutral-200: #eef3ef;
+  --neutral-100: #f8faf9;
+  --error: #ef4444;
+  --error-bg: #fff4f4;
+  --label: #056547;
+  --hint: #7ab8a1;
+  --highlight: #d1fae5;
+  --focus: 0 0 0 .22rem rgba(16,185,129,0.23);
+
+  --anim-fast: .14s cubic-bezier(.4,0,.2,1);
+  --anim-slow: .270s cubic-bezier(.41,0,.27,1);
+
+  --sex-male-main: #3b82f6;
+  --sex-male-bg: #e0edfa;
+  --sex-female-main: #ec4899;
+  --sex-female-bg: #fde5f3;
+}
+
+.pet-form.card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: none;
+  background: var(--neutral-100);
+  margin-bottom: 2.5rem;
+}
+.pet-form .card-header {
+  display: flex; align-items: flex-end;
+  gap: .7rem;
+  font-weight: 700;
+  border-bottom: none;
+  min-height: 60px;
+  background: linear-gradient(135deg, var(--mint), var(--mint-light));
+  box-shadow: var(--shadow-xs);
+}
+.form-title-icon {
+  width: 2em; height: 2em;
+  margin-right: .15em;
+  vertical-align: middle;
+  filter: drop-shadow(0 2px 8px #d1fae5);
+}
+
+.pet-form .card-body {
+  background: #f9fefc;
+  padding: 2.2rem 2.2rem 1.5rem 2.2rem;
+}
+
+@media (max-width: 720px) {
+  .pet-form .card-body { padding: 1.3rem; }
+}
+
+/* Layout grid avanzado */
+.pet-form .form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1em 1.4em; /* row-gap col-gap */
+  margin-bottom: 0.2em;
+}
+.pet-form .form-grid.cols-2 { grid-template-columns: 1fr; }
+@media (min-width: 800px) {
+  .pet-form .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+}
+
+/* Campo individual */
+.pet-form .field .form-label {
+  margin-bottom: .22rem;
+  font-weight: 700;
+  color: var(--label);
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: .3em;
+}
+
+.input-label-icon {
+  width:1.25em; height: 1.25em; object-fit:contain;
+  margin-right: .18em;
+  vertical-align: middle;
+  display: inline-block;
+  filter: drop-shadow(0 1.7px 6px #d1fae556);
+}
+.input-label-icon-sm {
+  width:1.00em;height:1.00em;object-fit:contain; margin-right:.13em; vertical-align:middle;
+}
+
+/* Inputs/selects visuales */
+.pet-form .form-control,
+.pet-form .form-select {
+  border-radius: var(--radius-input);
+  border: 2.1px solid #e3f4ee;
+  background: #fff;
+  font-weight: 500;
+  transition: border-color var(--anim-slow), box-shadow var(--anim-slow);
+  box-shadow: none;
+  min-height: 52px;
+  padding: 0.75em 1.1em;
+}
+
+.pet-form .form-control:focus,
+.pet-form .form-select:focus {
+  border-color: var(--mint);
+  box-shadow: var(--focus);
+}
+
+/* Estado de error */
+.pet-form .is-invalid,
+.pet-form .form-control.is-invalid,
+.pet-form .form-select.is-invalid {
+  border-color: var(--error) !important;
+  background: var(--error-bg) !important;
+  color: var(--error);
+}
+
+.pet-form .invalid-feedback { font-size: .93em; padding-top:.1em; }
+
+/* FOTO / uploader */
+.pet-form .media-uploader {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 1.5rem 1.8rem;
+  align-items: start;
+}
+.pet-form .media-preview { display: flex; justify-content: center; }
+.pet-form .pet-photo-preview {
+  width: 8.9rem; height: 8.9rem;
+  object-fit: cover;
+  border-radius: 2em;
+  border: 2.1px solid #c1e3db;
+  box-shadow: var(--shadow-xs);
+  transition: opacity .25s, transform .25s;
+  background: var(--highlight);
+}
+@media (max-width: 600px) {
+  .pet-form .media-uploader { grid-template-columns: 1fr; text-align: center;}
+  .pet-form .media-preview { justify-content: center; margin-bottom: 1.1em; }
+  .pet-form .pet-photo-preview { width:8.1rem; height:8.1rem;}
+}
+.pet-form .pet-photo-preview.loading {
+  opacity: .57;
+  transform: scale(.96);
+}
+
+/* Asistente visual para uploader */
+.pet-form .media-controls small { display: block; margin-top:.2rem; color: var(--hint); }
+.pet-form .media-controls .form-label { display:inline-flex;align-items:center;gap:.35em;margin-bottom:.36em; }
+
+/* Toggle switch vacunas */
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-top: .13em;
+}
+.toggle-checkbox {
+  display: none;
+}
+.toggle-slider {
+  width: 46px;
+  height: 24px;
+  background: #edf6f3;
+  border-radius: 14px;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  transition: background var(--anim-slow);
+}
+.toggle-checkbox:checked + .toggle-slider {
+  background: linear-gradient(89deg, var(--mint-light), var(--mint));
+}
+.toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 2.1px;
+  left: 2.1px;
+  width:20px; height:20px;
+  border-radius:50%;
+  background: #fff;
+  box-shadow: var(--shadow-xs);
+  transition: left var(--anim-fast), box-shadow var(--anim-fast);
+}
+.toggle-checkbox:checked + .toggle-slider::after {
+  left:22.9px;
+  background: var(--mint);
+  box-shadow: 0 2px 8px var(--mint-light);
+}
+
+.toggle-slider:hover { box-shadow: 0 1.5px 5px #cff1e7; }
+
+/* SEX: opción visual pro */
+.pet-form .sex-fieldset {
+  border: 1.6px solid #e4f6ed;
+  border-radius: 1.2em;
+  padding: 1.13em 1.2em 1.00em 1em;
+  background: #fff;
+  margin:0; box-shadow: var(--shadow-xs);
+  min-width: 120px;
+}
+.pet-form .sex-fieldset .legend {
+  font-size: 1em;
+  font-weight: 700;
+  margin:0 0 .57em 0;
+  padding:0 .18em;
+  color: var(--mint-dark);
+  letter-spacing:.01em;
+  display: flex;align-items:center;gap:.20em;
+}
+.pet-form .sex-toggle { display:flex; flex-wrap:wrap; gap:.7em; }
+.pet-form .sex-toggle .btn {
+  border: none;
+  border-radius: 1.2em;
+  padding: .72em 1.3em;
+  font-weight: 700;
+  font-size:1em;
+  box-shadow: var(--shadow-xs);
+  background: #e3fbee;
+  color: var(--mint-dark);
+  transition: transform .12s, box-shadow .16s, filter .16s;
+  min-width: 87px;
+  display:inline-flex;align-items:center;gap:.23em;
+}
+.pet-form .sex-toggle .btn:hover { 
+  transform: translateY(-2px) scale(1.03); 
+  filter: brightness(1.08) saturate(1.13);
+}
+/* Macho: base (azul suave), seleccionado (azul fuerte, texto e ícono blanco) */
+.pet-form .btn-macho {
+  background: var(--sex-male-bg);
+  color: var(--sex-male-main);
+  border: 2px solid transparent;
+  transition: background .15s, color .15s, border .18s;
+}
+.pet-form .btn-check:checked + .btn-macho {
+  background: var(--sex-male-main);
+  color: #fff;
+  border: 2px solid var(--sex-male-main);
+}
+.pet-form .btn-check:checked + .btn-macho .input-label-icon-sm {
+  filter: brightness(10) drop-shadow(0 0 4px #fff7);
+}
+
+/* Hembra: base (rosa suave), seleccionado (rosa fuerte, texto e ícono blanco) */
+.pet-form .btn-hembra {
+  background: var(--sex-female-bg);
+  color: var(--sex-female-main);
+  border: 2px solid transparent;
+  transition: background .15s, color .15s, border .18s;
+}
+.pet-form .btn-check:checked + .btn-hembra {
+  background: var(--sex-female-main);
+  color: #fff;
+  border: 2px solid var(--sex-female-main);
+}
+.pet-form .btn-check:checked + .btn-hembra .input-label-icon-sm {
+  filter: brightness(10) drop-shadow(0 0 4px #fff7);
+}
+
+
+.pet-form .btn-check { display:none; }
+
+/* Textarea/observaciones */
+.pet-form textarea {
+  border-radius: .98em;
+  border: 2.1px solid #e3f4ee;
+  resize: vertical;
+  min-height: 110px;
+  font-size: 1.04em;
+  background: #fff;
+  transition: border-color var(--anim-slow), box-shadow var(--anim-slow);
+}
+.pet-form textarea:focus { box-shadow: var(--focus); border-color: var(--mint); }
+
+/* Botón guardar */
+.btn-icon-img {
+  width:1.4em;
+  height:1.4em;
+  margin-right:.32em;
+  vertical-align: middle;
+  object-fit:contain;
+  filter: drop-shadow(0 2.5px 10px #10b98121);
+  transition: filter .17s;
+}
+.btn-success {
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  padding: .72rem 1.8rem;
+  box-shadow: var(--shadow-xs);
+  background: linear-gradient(134deg, #10b981 25%, #a7f3d0 130%);
+  color: #fff;
+  border: none;
+  font-size: 1.07em;
+  letter-spacing:.04em;
+  display: inline-flex; align-items: center; gap: .38em;
+  transition: background .2s, box-shadow .22s, transform .12s;
+}
+.btn-success:hover {
+  background: linear-gradient(133deg, #059669 40%, #34d399 130%);
+  box-shadow: 0 4px 12px var(--mint);
+  transform: translateY(-2.5px) scale(1.027);
+}
+
+@media (max-width: 700px) {
+  .btn-success { width:100%; font-size:1.08em; }
+}
+
+.pet-form .form-text { font-size:.93em; color:var(--mint-dark);}
+.pet-form .invalid-feedback { font-size: .96em; color: var(--error); }
+
+/* Accesibilidad */
+.pet-form button:focus-visible,
+.pet-form input:focus-visible,
+.pet-form select:focus-visible,
+.pet-form textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Selects visuales */
+.pet-form .form-select {
+  border-radius: var(--radius-input);
+  padding: 0.73em 1em;
+  min-height: 52px;
+}
+
+/* Animación de cambio de imagen */
+.pet-form .pet-photo-preview { transition:opacity .27s, transform .27s;}
+.pet-form .pet-photo-preview.loading { opacity:.61;transform:scale(.95);}
+
+.pet-form.card {
+  max-width: 1150px;   /* Igual que tu ownerForm (ajusta si usas otro valor: 1000, 1050, 1200) */
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.5rem;
+}
+
+.pet-form .sex-toggle .btn {
+  cursor: pointer;
+}

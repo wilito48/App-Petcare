@@ -1,0 +1,100 @@
+/* layout-extras.css */
+.sidebar-profile img,
+.img-profile {
+  object-fit: cover;
+}
+
+.sidebar-profile img {
+  border: 3px solid #fff;
+}
+
+/* Estilos para iconos de patitas personalizados (solo en el contenido principal) */
+#content-wrapper .fa-paw,
+.card .fa-paw,
+.container .fa-paw,
+.main-content .fa-paw {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-image: url('/icons/patitas.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  transform-origin: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Ocultar el icono de Font Awesome */
+#content-wrapper .fa-paw:before,
+.card .fa-paw:before,
+.container .fa-paw:before,
+.main-content .fa-paw:before {
+  content: '' !important;
+}
+
+/* Efecto de flotación suave */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+/* Ajustes para diferentes tamaños */
+#content-wrapper .fa-2x.fa-paw,
+.card .fa-2x.fa-paw,
+.container .fa-2x.fa-paw {
+  width: 2em;
+  height: 2em;
+  animation: float 3s ease-in-out infinite;
+}
+
+#content-wrapper .fa-3x.fa-paw,
+.card .fa-3x.fa-paw,
+.container .fa-3x.fa-paw {
+  width: 3em;
+  height: 3em;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+/* Efecto hover mejorado */
+#content-wrapper .fa-paw:hover,
+.card .fa-paw:hover,
+.container .fa-paw:hover,
+.main-content .fa-paw:hover {
+  opacity: 0.95;
+  transform: scale(1.15) rotate(8deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)) brightness(1.05);
+  animation-play-state: paused;
+}
+
+/* Efecto de pulso al hacer clic */
+#content-wrapper .fa-paw:active,
+.card .fa-paw:active,
+.container .fa-paw:active,
+.main-content .fa-paw:active {
+  transform: scale(0.95);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  transition: all 0.1s ease;
+}
+
+/* Restaurar el ícono de Font Awesome en el sidebar */
+.sidebar .fa-paw {
+  background-image: none;
+  width: auto;
+  height: auto;
+}
+
+.sidebar .fa-paw:before {
+  content: "\f1b0" !important;
+  display: inline-block;
+}
+
+.sidebar-brand-icon .fa-paw {
+  color: #fb6767;
+}

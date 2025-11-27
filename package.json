@@ -1,0 +1,28 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "npm run development",
+        "development": "cross-env NODE_OPTIONS=--openssl-legacy-provider mix",
+        "watch": "cross-env NODE_OPTIONS=--openssl-legacy-provider mix watch",
+        "watch-poll": "cross-env NODE_OPTIONS=--openssl-legacy-provider mix watch -- --watch-options-poll=1000",
+        "hot": "cross-env NODE_OPTIONS=--openssl-legacy-provider mix watch --hot",
+        "prod": "npm run production",
+        "production": "cross-env NODE_OPTIONS=--openssl-legacy-provider mix --production"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.3.1",
+        "@tailwindcss/typography": "^0.4.0",
+        "alpinejs": "^2.7.3",
+        "axios": "^0.21",
+        "cross-env": "^10.1.0",
+        "laravel-echo": "^2.2.6",
+        "laravel-mix": "^6.0.6",
+        "lodash": "^4.17.19",
+        "postcss": "^8.1.14",
+        "postcss-import": "^14.0.1",
+        "tailwindcss": "^2.0.1"
+    },
+    "dependencies": {
+        "pusher-js": "^8.4.0"
+    }
+}

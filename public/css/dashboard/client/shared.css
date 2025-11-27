@@ -1,0 +1,385 @@
+/* ============================================
+   DASHBOARD SHARED STYLES
+   Estilos compartidos para dashboards de Cliente y Veterinario
+   ============================================ */
+
+/* Gradientes modernos para las tarjetas */
+.stat-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+}
+
+.stat-card.primary {
+    --gradient-start: #4e73df;
+    --gradient-end: #224abe;
+}
+
+.stat-card.success {
+    --gradient-start: #1cc88a;
+    --gradient-end: #13855c;
+}
+
+.stat-card.info {
+    --gradient-start: #36b9cc;
+    --gradient-end: #258391;
+}
+
+.stat-card.warning {
+    --gradient-start: #f6c23e;
+    --gradient-end: #dda20a;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(10px);
+}
+
+/* Header del dashboard */
+.dashboard-header {
+    border-radius: 20px;
+    padding: 2rem;
+    color: white;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+/* Botones de acción rápida */
+.quick-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.quick-action-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    color: white;
+    text-decoration: none;
+}
+
+.quick-action-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.quick-action-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.quick-action-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.125rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.quick-action-subtitle {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    display: block;
+}
+
+/* Títulos de sección */
+.section-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+/* Header de tarjetas personalizado */
+.card-header-custom {
+    background: linear-gradient(135deg, #f8f9fc 0%, #fff 100%);
+    border-bottom: 2px solid #e3e6f0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 15px 15px 0 0;
+}
+
+/* Badges personalizados */
+.badge-custom {
+    padding: 0.4rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+/* Estado vacío */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: #858796;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    opacity: 0.3;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Avatar de mascotas */
+.pet-avatar {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pet-avatar-small {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor de gráficos */
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+/* Time badge para citas */
+.time-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 991px) {
+    .dashboard-header {
+        padding: 1.5rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}
+
+/* Tablets pequeñas */
+@media (max-width: 767px) {
+    .dashboard-header {
+        padding: 1.25rem;
+        border-radius: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .dashboard-header p {
+        font-size: 0.875rem;
+    }
+
+    .quick-action-btn {
+        padding: 0.8rem;
+        gap: 0.5rem;
+    }
+
+    .quick-action-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .quick-action-title {
+        font-size: 0.9rem;
+    }
+
+    .quick-action-subtitle {
+        font-size: 0.7rem;
+    }
+
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.25rem;
+    }
+
+    .card-header-custom {
+        padding: 1rem 1.25rem;
+    }
+
+    .section-title {
+        font-size: 0.9rem;
+    }
+
+    .chart-container {
+        height: 220px;
+    }
+}
+
+/* Móviles */
+@media (max-width: 575px) {
+    .dashboard-header {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .dashboard-header p {
+        font-size: 0.8rem;
+    }
+
+    .dashboard-header::before {
+        width: 200px;
+        height: 200px;
+    }
+
+    /* Botones de acción en columna en móviles muy pequeños */
+    .quick-action-btn {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .quick-action-text {
+        text-align: center;
+    }
+
+    .quick-action-title {
+        font-size: 0.85rem;
+    }
+
+    .quick-action-subtitle {
+        font-size: 0.7rem;
+    }
+
+    /* Estadísticas más compactas */
+    .stat-card .card-body {
+        padding: 1rem !important;
+    }
+
+    .stat-card .h3 {
+        font-size: 1.5rem;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+
+    /* Headers de tarjetas más compactos */
+    .card-header-custom {
+        padding: 0.875rem 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .card-header-custom .btn {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .section-title {
+        font-size: 0.85rem;
+    }
+
+    /* Gráficos más pequeños en móvil */
+    .chart-container {
+        height: 200px;
+    }
+
+    /* Empty state más compacto */
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+
+    .empty-state i {
+        font-size: 2.5rem;
+    }
+
+    .empty-state p {
+        font-size: 0.9rem;
+    }
+}

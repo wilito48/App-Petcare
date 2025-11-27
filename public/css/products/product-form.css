@@ -1,0 +1,148 @@
+/* ===========================
+   Product Form Styles
+   =========================== */
+
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Inputs y grupos */
+.input-group-text {
+    border-color: #ced4da;
+}
+
+.border-left-0 {
+    border-left: 0 !important;
+}
+
+.border-right-0 {
+    border-right: 0 !important;
+}
+
+/* Botones secundarios */
+.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+/* Títulos de las tarjetas */
+.card-header h5 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Imagen de producto */
+#preview-img {
+    transition: transform 0.3s ease;
+}
+
+#preview-img:hover {
+    transform: scale(1.02);
+}
+
+/* ===========================
+   Action Bar (barra inferior)
+   =========================== */
+
+.action-bar {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    border-top: 2px solid #e3e6f0 !important;
+    animation: slideUp 0.3s ease-out;
+    left: 0;
+    right: 0;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.action-bar .btn {
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.action-bar .btn:hover {
+    transform: translateY(-2px);
+}
+
+.action-bar .btn-light:hover {
+    background-color: #f8f9fc;
+    border-color: #d1d3e2;
+}
+
+.action-bar .btn-success {
+    background: linear-gradient(180deg, #1cc88a 0%, #13855c 100%);
+    border: none;
+}
+
+.action-bar .btn-success:hover {
+    background: linear-gradient(180deg, #17a673 0%, #0e6245 100%);
+    box-shadow: 0 4px 12px rgba(28, 200, 138, 0.4);
+}
+
+/* ===========================
+   Responsive ajustes
+   =========================== */
+
+/* Espaciado general en cards en pantallas pequeñas */
+@media (max-width: 767.98px) {
+    .card-body {
+        padding: 1rem 1.1rem;
+    }
+
+    /* La action bar se fija abajo en móvil */
+    .action-bar {
+        position: fixed;
+        bottom: 0;
+    }
+
+    /* Para que la barra no tape el contenido */
+    body {
+        padding-bottom: 90px;
+    }
+}
+
+/* Un poco más de aire lateral en pantallas medianas y grandes */
+@media (min-width: 768px) {
+    .container-fluid.px-3 {
+        padding-left: 2rem !important;
+        padding-right: 2rem !important;
+    }
+}
+
+/* ===========================
+   Helpers visuales adicionales
+   =========================== */
+
+.custom-file-label::after {
+    content: "Buscar";
+}
+
+/* Ajuste de pequeñas badges / iconos en la tarjeta de ayuda */
+.card .bg-primary.rounded-circle {
+    min-width: 40px;
+    min-height: 40px;
+}
+
+/* Ajustar el texto dentro de la tarjeta de ayuda en móviles */
+@media (max-width: 575.98px) {
+    .card .pl-2 {
+        padding-left: 0 !important;
+    }
+}

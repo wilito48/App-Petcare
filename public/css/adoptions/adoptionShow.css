@@ -1,0 +1,231 @@
+/* adoptionShow.css */
+/* ================== THEME TOKENS (scope local) ================== */
+.adoption-show {
+  --bg-paper:        #fffaf5;
+  --bg-card:         #ffffff;
+  --txt-strong:      #3b3226;
+  --txt-muted:       #7a6b5c;
+  --brand-100:       #efe7dc;
+  --brand-200:       #ede2cf;
+  --brand-300:       #e6d8c6;
+  --brand-500:       #8c704a;   /* primario oscuro */
+  --brand-400:       #c8a26a;   /* primario claro (degradado) */
+  --ok:              #3fa37b;
+  --warn:            #d7b151;
+  --danger:          #c04a3b;
+  --chip-fg:         #ffffff;
+  --shadow-1:        0 4px 12px rgba(0,0,0,0.08);
+  --shadow-2:        0 2px 8px rgba(0,0,0,0.05);
+  --focus:           0 0 0 3px rgba(200,162,106,.35);
+}
+
+/* ================== Card base ================== */
+.adoption-show.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-1);
+  background-color: var(--bg-paper);
+}
+
+/* ================== Header ================== */
+.adoption-show .card-header {
+  background: linear-gradient(135deg, var(--brand-400) 0%, var(--brand-500) 100%);
+  border-radius: 0.75rem 0.75rem 0 0;
+  color: #fff;
+  padding-bottom: 1.25rem;
+}
+
+.adoption-show .adoption-show-header .header-subtitle {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.adoption-show .adoption-show-header .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.6);
+  vertical-align: middle;
+}
+
+/* Avatar */
+.adoption-show .pet-avatar {
+  width: 56px; height: 56px;
+  border-radius: 0.6rem;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0,0,0,.25);
+  border: 2px solid rgba(255,255,255,.9);
+}
+
+/* Estado (chip) */
+.adoption-show .status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: .3px;
+  background: rgba(255,255,255,.15);
+  color: var(--chip-fg);
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(4px);
+}
+.adoption-show .chip-pending { background: color-mix(in srgb, var(--warn) 25%, transparent); }
+.adoption-show .chip-approved { background: color-mix(in srgb, var(--ok)  25%, transparent); }
+.adoption-show .chip-rejected { background: color-mix(in srgb, var(--danger) 25%, transparent); }
+.adoption-show .chip-neutral  { background: rgba(255,255,255,.18); }
+
+/* Timeline */
+.adoption-show .dates-timeline { margin-top: .75rem; }
+.adoption-show .timeline { display: flex; align-items: center; }
+.adoption-show .timeline-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,.85);
+  margin-right: .5rem;
+  border: 2px solid rgba(255,255,255,.85);
+}
+.adoption-show .timeline-dot.filled { background: #fff; }
+.adoption-show .timeline-line {
+  flex: 1; height: 2px;
+  background: rgba(255,255,255,.35);
+  margin: 0 .75rem;
+}
+.adoption-show .timeline-content .t-label {
+  font-size: .75rem; color: rgba(255,255,255,.9);
+}
+.adoption-show .timeline-content .t-value {
+  font-weight: 700; color: #fff;
+}
+
+/* ================== Body ================== */
+.adoption-show .card-body {
+  background-color: var(--bg-paper);
+  border-radius: 0 0 0.75rem 0.75rem;
+  color: var(--txt-strong);
+}
+
+/* Alertas */
+.adoption-show .alert {
+  border-radius: 0.6rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+}
+.adoption-show .alert-success {
+  background: #e7f5ee; color: #276b4f; border: 1px solid #d1eadb;
+}
+.adoption-show .alert-danger {
+  background: #f9e3e3; color: #7b2d28; border: 1px solid #f1c1bc;
+}
+
+/* ================== Info grid ================== */
+.adoption-show .info-card {
+  border: 1px solid var(--brand-100);
+  border-radius: .75rem;
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-2);
+  background: var(--bg-card);
+}
+.adoption-show .info-title {
+  font-weight: 700; color: #5a4634; margin-bottom: .65rem;
+  display: flex; align-items: center;
+}
+
+/* Key-Value */
+.adoption-show .kv-row {
+  display: flex; justify-content: space-between;
+  border-bottom: 1px dashed var(--brand-200);
+  padding: .5rem 0;
+}
+.adoption-show .kv-row:last-child { border-bottom: none; }
+.adoption-show .kv-label { color: var(--txt-muted); font-weight: 600; }
+.adoption-show .kv-value { color: var(--txt-strong); font-weight: 700; }
+
+/* Mini puntos estado */
+.adoption-show .status-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: .4rem; }
+.adoption-show .dot-pending  { background: var(--warn); }
+.adoption-show .dot-approved { background: var(--ok); }
+.adoption-show .dot-rejected { background: var(--danger); }
+.adoption-show .dot-neutral  { background: #9e9e9e; }
+
+/* ================== Botones y acciones ================== */
+.adoption-show .btn {
+  border-radius: 0.6rem;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.adoption-show .btn i { margin-right: .35rem; }
+.adoption-show .btn:hover { transform: translateY(-1px); }
+.adoption-show .btn:focus-visible { outline: none; box-shadow: var(--focus); }
+
+.adoption-show .btn-secondary { background-color: #a89f91; border-color: #a89f91; }
+.adoption-show .btn-success   { background-color: var(--ok);     border-color: color-mix(in srgb, var(--ok) 80%, black); }
+.adoption-show .btn-danger    { background-color: var(--danger); border-color: color-mix(in srgb, var(--danger) 75%, black); }
+
+.adoption-show .actions-bar {
+  border-top: 1px solid var(--brand-100);
+  padding-top: .75rem;
+}
+
+/* Botón ghost (acciones rápidas) */
+.adoption-show .btn-ghost {
+  background: transparent;
+  border: 1px dashed rgba(255,255,255,.45);
+  color: #fff;
+}
+.adoption-show .btn-ghost:hover {
+  background: rgba(255,255,255,.12);
+  border-style: solid;
+}
+
+/* ================== Accesibilidad y motion ================== */
+@media (prefers-reduced-motion: reduce) {
+  .adoption-show .btn,
+  .adoption-show .status-chip { transition: none; }
+}
+
+/* ================== Responsive ================== */
+@media (max-width: 576px) {
+  .adoption-show .pet-avatar { width: 40px; height: 40px; }
+  .adoption-show .kv-row { flex-direction: column; align-items: flex-start; padding: .4rem 0; }
+  .adoption-show .kv-label { font-size: 0.98em; margin-bottom: 2px; }
+  .adoption-show .kv-value { max-width: 100%; font-size: 1.08em; }
+  .adoption-show .header-actions, .adoption-show .quick-actions .btn { width: 100%; text-align: left; }
+}
+
+
+/* ================== Print ================== */
+@media print {
+  .sidebar, .topbar, .actions-bar, .btn, .btn-group, .quick-actions { display: none !important; }
+  .adoption-show.card { box-shadow: none; }
+  .adoption-show .card-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ================== Dark mode opcional ================== */
+/* Actívalo envolviendo con .theme-dark: <div class="theme-dark"><div class="adoption-show">... */
+.theme-dark .adoption-show {
+  --bg-paper:   #12100e;
+  --bg-card:    #1b1815;
+  --txt-strong: #e9e2d9;
+  --txt-muted:  #b7ab9a;
+  --brand-100:  #2a251f;
+  --brand-200:  #3a332b;
+  --brand-300:  #4a4036;
+  --brand-400:  #b08d5f;
+  --brand-500:  #7e6443;
+  --chip-fg:    #fff;
+  --shadow-1:   0 8px 20px rgba(0,0,0,.45);
+  --shadow-2:   0 2px 10px rgba(0,0,0,.35);
+}
+.theme-dark .adoption-show .info-title { color: #e9e2d9; }
+.theme-dark .adoption-show .btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+
+.badge-female {
+  background: linear-gradient(135deg,#ff6aa2,#ff89b7) !important;
+  color: white !important;
+}
+.badge-male {
+  background: linear-gradient(135deg,#0d6efd,#3b8cff) !important;
+  color: white !important;
+}

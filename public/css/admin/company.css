@@ -1,0 +1,145 @@
+/* Company Admin Styles */
+.company-header {
+    background: linear-gradient(135deg, #641111aa 0%, #d6e2db 100%);
+    border-radius: 0.75rem;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(139, 148, 142, 0.10);
+}
+
+.card-elegant {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    background: #fafbfa;
+    overflow: hidden;
+}
+
+.logo-section {
+    background: #f6f5f0;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+    border: 2px dashed #e0ded6;
+    transition: all 0.3s ease;
+}
+
+.logo-section:hover {
+    border-color: #b2bcac;
+    background: #fdfcf9;
+}
+
+.logo-preview {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(150, 160, 150, 0.07);
+    margin-bottom: 1rem;
+    background: #fff;
+    padding: 1rem;
+}
+
+.form-group-modern label {
+    font-weight: 600;
+    color: #393e3a;
+    font-size: 0.93rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.form-group-modern label i {
+    margin-right: 0.5rem;
+    color: #77a49c;
+    width: 18px;
+}
+
+.form-control-modern {
+    border-radius: 0.5rem;
+    border: 1px solid #ecebeb;
+    background: #f9faf7;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 0.97rem;
+}
+
+.form-control-modern:focus {
+    border-color: #77a49c;
+    background: #f5fffa;
+    box-shadow: 0 0 0 0.10rem rgba(119, 164, 156, 0.09);
+}
+
+.required-mark {
+    color: #b96b56;
+    margin-left: 0.25rem;
+}
+
+.btn-save {
+    border-radius: 0.5rem;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    background-color: #77a49c;
+    border: none;
+    color: #fff;
+    transition: all 0.3s;
+    box-shadow: 0 2px 6px rgba(119, 164, 156, 0.12);
+}
+
+.btn-save:hover {
+    background-color: #629382;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(98, 147, 130, 0.19);
+}
+
+.file-input-wrapper {
+    position: relative;
+    margin-top: 1rem;
+}
+
+.file-input-custom {
+    border: 2px dashed #dadacb;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #fcfbf7;
+}
+
+.file-input-custom:hover {
+    border-color: #b2bcac;
+    background: #f6f7f3;
+}
+
+.file-input-custom input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+}
+
+.alert-modern {
+    border-radius: 0.75rem;
+    border: none;
+    background: #f6f5f0;
+    color: #333b31;
+    box-shadow: 0 2px 6px rgba(146, 157, 140, 0.08);
+}
+
+.info-card {
+    background: #f3f7f4;
+    border-left: 4px solid #aecab9;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ecebde, transparent);
+    margin: 1.5rem 0;
+}

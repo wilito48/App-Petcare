@@ -1,0 +1,65 @@
+/* Sale Show Styles */
+.card {
+    border-radius: 15px;
+    box-shadow: 0 3px 28px rgba(40, 72, 137, 0.10), 0 1.5px 6px rgba(50, 50, 50, 0.04);
+}
+
+.bg-primary {
+    background: linear-gradient(90deg, #466ff5 0%, #375bb3 100%) !important;
+}
+
+.table thead th {
+    font-size: 1.08rem;
+    font-weight: 700;
+    border-bottom: none;
+    letter-spacing: .04em;
+}
+
+.table-bordered th,
+.table-bordered td {
+    border: 1.5px solid #e3e7ef !important;
+}
+
+.table tfoot th {
+    background: #f8fafc !important;
+    border-top: 2px solid #d1d7e6 !important;
+}
+
+.status-glow {
+    box-shadow: 0 0 5px 0 #fff, 0 0 10px 2px #b9e9e9;
+}
+
+.badge-success,
+.badge-warning,
+.badge-danger,
+.badge-info {
+    font-size: 1rem;
+    letter-spacing: .02em;
+    opacity: 0.97;
+}
+
+.badge-success {
+    background: linear-gradient(90deg, #23d680 0%, #148855 100%);
+}
+
+.badge-warning {
+    background: linear-gradient(90deg, #fad962 0%, #ffd14a 100%);
+    color: #8a5700;
+}
+
+.badge-danger {
+    background: linear-gradient(90deg, #f74643 0%, #ae2a1c 100%);
+}
+
+.badge-info {
+    background: linear-gradient(90deg, #42c3f7 0%, #2a8fae 100%);
+    color: #fff;
+    font-weight: 600;
+}
+
+.badge-soft-primary {
+    color: #324c88;
+    background: #e7eefe;
+    font-weight: 700;
+    opacity: 1;
+}

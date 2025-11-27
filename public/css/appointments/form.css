@@ -1,0 +1,237 @@
+/* appointments/form.css */
+
+/* ====== Paleta & encabezado ====== */
+.appointment-header {
+    background: linear-gradient(135deg, #4267b2 0%, #3a5aa0 100%);
+    color: #fff;
+    padding: 1.25rem 1rem;
+}
+
+.appointment-header .icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    display: grid;
+    place-items: center;
+}
+
+.appointment-header .icon-wrap i {
+    font-size: 1.15rem;
+    color: #fff;
+}
+
+.text-white-75 {
+    color: rgba(255, 255, 255, .85);
+}
+
+/* ====== Card y secciones ====== */
+.appointment-card {
+    overflow: hidden;
+    border-radius: .75rem;
+}
+
+.section-block {
+    background: #fff;
+    border: 1px solid #eef1f6;
+    border-radius: .75rem;
+    padding: 1rem 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: .75rem;
+    display: flex;
+    align-items: center;
+    color: #2a2f45;
+}
+
+.badge-primary {
+    background-color: #4267b2;
+}
+
+/* ====== Etiquetas e inputs ====== */
+.form-label,
+.fw-semibold {
+    font-weight: 600;
+    color: #2a2f45;
+}
+
+.input-group-text {
+    background: #f5f7fb;
+    border-color: #e4e8f0;
+}
+
+/* Selectores - Forzar visibilidad con !important */
+select.form-control,
+select.custom-select,
+#owner_id,
+#pet_id,
+#vet_id,
+#tipo,
+#satisfaccion {
+    border-color: #e4e8f0 !important;
+    border-radius: .6rem !important;
+    background-color: #ffffff !important;
+    color: #2a2f45 !important;
+}
+
+.form-control,
+.custom-select,
+.form-control:disabled {
+    border-color: #e4e8f0;
+    border-radius: .6rem;
+    background-color: #ffffff;
+    color: #2a2f45;
+}
+
+.form-control:focus,
+.custom-select:focus {
+    border-color: #4267b2;
+    box-shadow: 0 0 0 .2rem rgba(66, 103, 178, .15);
+    background-color: #ffffff !important;
+    color: #2a2f45 !important;
+}
+
+/* Opciones del select - Forzar visibilidad */
+select.form-control option,
+select option,
+#owner_id option,
+#pet_id option,
+#vet_id option,
+#tipo option,
+#satisfaccion option {
+    background-color: #ffffff !important;
+    color: #2a2f45 !important;
+    padding: 8px 12px;
+}
+
+.readonly-chip {
+    background: #f5f7fb;
+    border: 1px dashed #dee3ec;
+    padding: .6rem .8rem;
+    border-radius: .6rem;
+    color: #2a2f45;
+}
+
+/* ====== Sidebar de ayuda ====== */
+.sidebar-hints .hint-card {
+    border: 1px solid #eef1f6;
+    border-radius: .75rem;
+    padding: 1rem;
+    background: #fff;
+}
+
+.sidebar-hints .badge-light {
+    background: #f5f7fb;
+    border: 1px solid #eef1f6;
+}
+
+/* ====== Barra de acciones sticky ====== */
+.actions-bar {
+    position: sticky;
+    bottom: 0;
+    background: rgba(255, 255, 255, .95);
+    border-top: 1px solid #e9edf4;
+    padding: .75rem 1rem;
+    z-index: 3;
+    backdrop-filter: saturate(180%) blur(6px);
+}
+
+/* ====== Botones ====== */
+.btn-success {
+    font-weight: 600;
+    letter-spacing: .2px;
+    border-radius: .6rem;
+}
+
+.btn-outline-primary {
+    border-radius: .6rem;
+}
+
+/* ====== Feedback ====== */
+.invalid-feedback,
+.invalid-feedback.d-block {
+    font-size: .95em;
+    padding-left: 2px;
+}
+
+/* ====== Modal: slots ====== */
+.slots-modal .modal-header {
+    border-bottom: 1px solid #eef1f6;
+}
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: .6rem;
+}
+
+.slot-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .55rem .75rem;
+    border-radius: 999px;
+    border: 1px solid #e4e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: transform .05s ease, box-shadow .2s ease, border-color .2s ease;
+    min-height: 42px;
+    user-select: none;
+}
+
+.slot-pill:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .06);
+}
+
+.slot-pill[aria-pressed="true"],
+.slot-pill.active {
+    border-color: #4267b2;
+    box-shadow: 0 0 0 .2rem rgba(66, 103, 178, .15);
+}
+
+.slot-pill.is-disabled {
+    opacity: .5;
+    pointer-events: none;
+}
+
+.empty-placeholder {
+    text-align: center;
+    color: #6c757d;
+    padding: 1.5rem 0;
+}
+
+.empty-placeholder i {
+    font-size: 1.25rem;
+    color: #9aa3b2;
+}
+
+/* ====== Responsivo ====== */
+@media (max-width: 991.98px) {
+    .appointment-header {
+        border-radius: 0;
+    }
+
+    .actions-bar .container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .section-block {
+        padding: .9rem;
+    }
+
+    .slots-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+}
+
+/* ====== Accesibilidad ====== */
+:focus-visible {
+    outline: 3px solid rgba(66, 103, 178, .35) !important;
+    outline-offset: 2px;
+}

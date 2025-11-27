@@ -1,0 +1,56 @@
+/* Widget de Clima Minimalista */
+.weather-widget-minimal {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.weather-widget-minimal:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.weather-icon {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.weather-temp {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.weather-desc {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    text-transform: capitalize;
+}
+
+.weather-loading {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+    .weather-widget-minimal {
+        width: 100%;
+        justify-content: center;
+        margin-top: 1rem;
+        margin-bottom: 0;
+    }
+}

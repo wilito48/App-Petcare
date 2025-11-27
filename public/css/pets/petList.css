@@ -1,0 +1,97 @@
+/* petList.css */
+/* Encapsulamos en .pet-list para no afectar otras vistas */
+.pet-list {
+  --paper: #ffffff;
+  --ink: #2f2a24;
+  --muted: #6f6b66;
+  --brand-50: #f8f9fc;
+  --brand-100: #eef2ff;
+  --primary-tint: rgba(13,110,253,.06);
+  --shadow-1: 0 .25rem 1rem rgba(0,0,0,.06);
+}
+
+/* Tarjeta contenedora */
+.pet-list.card-shadow{
+  background: var(--paper);
+  border-radius: .75rem;
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+/* Header de la tarjeta (suave, no invasivo) */
+.pet-list .card-header{
+  background: linear-gradient(180deg, var(--primary-tint), rgba(13,110,253,0));
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+/* Tabla */
+.pet-list .table thead th{
+  white-space: nowrap;
+  font-weight: 600;
+  background: var(--brand-50);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.pet-list .table td,
+.pet-list .table th{
+  vertical-align: middle;
+}
+
+/* Avatar mascota (consistente) */
+.pet-list .pet-avatar{
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: .75rem;
+  box-shadow: 0 .25rem .75rem rgba(0,0,0,.08);
+}
+
+/* Badges de sexo */
+.pet-list .badge-sexo-m{
+  background: linear-gradient(135deg,#0d6efd,#3b8cff);
+  color:#fff;
+}
+.pet-list .badge-sexo-h{
+  background: linear-gradient(135deg,#ff6aa2,#ff89b7);
+  color:#fff;
+}
+
+/* Badge adopción */
+.pet-list .badge-adopt{
+  background: var(--brand-100);
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+  font-weight: 600;
+}
+
+/* Botón icon-only */
+.pet-list .btn-icon-only{
+  width: 36px; height: 36px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: .5rem;
+}
+
+/* Divisor suave opcional (si lo usas) */
+.pet-list .soft-divider{
+  border:0; height:1px;
+  background: linear-gradient(90deg,transparent,rgba(0,0,0,.12),transparent);
+  margin: .75rem 0 1.25rem;
+}
+
+/* Pequeños refinamientos de hover/focus */
+.pet-list .btn-icon-only:focus-visible,
+.pet-list a.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(13,110,253,.25);
+}
+.pet-list .btn-icon-only:hover {
+  transform: translateY(-1px);
+  transition: transform .15s ease;
+}
+
+/* DataTables: ancho foto fijo en desktop para evitar saltos */
+@media (min-width: 992px){
+  .pet-list table#table td:first-child,
+  .pet-list table#table th:first-child{
+    width: 92px;
+  }
+}

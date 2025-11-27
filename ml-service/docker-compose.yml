@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  ml-service:
+    build: .
+    container_name: petcare-ml-service
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://root:@host.docker.internal:3306/petcare
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./app:/app/app
+      - ./app/models:/app/app/models
+    restart: unless-stopped
+    networks:
+      - petcare-network
+
+networks:
+  petcare-network:
+    driver: bridge

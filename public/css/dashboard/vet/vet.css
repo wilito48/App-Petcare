@@ -1,0 +1,93 @@
+/* ============================================
+   VET DASHBOARD SPECIFIC STYLES
+   ============================================ */
+
+/* Gradiente del header del veterinario */
+.vet-dashboard .dashboard-header {
+    background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+}
+
+/* Tarjetas de citas del día */
+.appointment-item {
+    background: #fff;
+    border-radius: 12px;
+    border: 2px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.appointment-item:hover {
+    border-color: #1cc88a;
+    box-shadow: 0 5px 15px rgba(28, 200, 138, 0.15);
+}
+
+/* Time badge para citas */
+.time-badge {
+    background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 767px) {
+    .appointment-item {
+        padding: 0.75rem !important;
+    }
+
+    .appointment-item h6 {
+        font-size: 0.95rem;
+    }
+
+    .appointment-item small {
+        font-size: 0.75rem;
+    }
+
+    .appointment-item img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .time-badge {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+
+    .appointment-item .text-right {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+
+    .appointment-item .btn {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .appointment-item {
+        flex-direction: column;
+        align-items: flex-start !important;
+        padding: 1rem !important;
+    }
+
+    .appointment-item img {
+        margin-bottom: 0.75rem;
+    }
+
+    .appointment-item .text-right {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 0.75rem;
+    }
+
+    .appointment-item .btn {
+        flex: 1;
+    }
+}

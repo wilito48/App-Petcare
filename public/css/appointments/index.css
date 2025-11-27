@@ -1,0 +1,295 @@
+/* ============================================
+   APPOINTMENTS INDEX - MODERN DESIGN
+   ============================================ */
+
+/* === Variables de Color === */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-color: #4e73df;
+    --success-color: #1cc88a;
+    --danger-color: #e74a3b;
+    --warning-color: #f6c23e;
+    --info-color: #36b9cc;
+    --light-bg: #f8f9fc;
+    --shadow-sm: 0 .125rem .25rem rgba(0,0,0,.075);
+    --shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+}
+
+/* === Encabezado y Títulos === */
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.text-gray-700 {
+    color: #6e707e !important;
+}
+
+/* === Tarjetas === */
+.card {
+    border-radius: .5rem;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.border-left-primary {
+    border-left: .25rem solid var(--primary-color) !important;
+}
+
+/* === Encabezados de Tarjetas === */
+.bg-gradient-primary-subtle {
+    background: linear-gradient(90deg, #e7f0ff 0%, #f3f7ff 100%);
+    border-bottom: 2px solid #dce4f7;
+}
+
+.bg-gradient-light {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
+}
+
+/* === Tabla === */
+.table {
+    font-size: 0.9rem;
+}
+
+.table thead.thead-gradient {
+    background: var(--primary-gradient);
+    color: #fff;
+}
+
+.table thead th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border: none;
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: all .2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f5ff !important;
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 0.9rem 0.75rem;
+    border-top: 1px solid #e3e6f0;
+}
+
+/* === Fila de Hoy === */
+tr.today-row {
+    background: linear-gradient(90deg, #d4edda 0%, #c3e6cb 100%);
+    border-left: 4px solid var(--success-color);
+}
+
+/* === Badges === */
+.badge {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.badge-pill {
+    border-radius: 10rem;
+}
+
+.badge-soft-primary {
+    background-color: #dce4f7;
+    color: var(--primary-color);
+    border: 1px solid #b8c7f0;
+}
+
+.badge-warning {
+    background-color: #f6c23e;
+    color: #856404;
+}
+
+.badge-info {
+    background-color: #36b9cc;
+    color: #fff;
+}
+
+.badge-success {
+    background-color: #1cc88a;
+    color: #fff;
+}
+
+.badge-danger {
+    background-color: #e74a3b;
+    color: #fff;
+}
+
+.badge-secondary {
+    background-color: #858796;
+    color: #fff;
+}
+
+.badge-dark {
+    background-color: #5a5c69;
+    color: #fff;
+}
+
+/* === Botones === */
+.btn {
+    font-weight: 600;
+    border-radius: .35rem;
+    transition: all .15s ease-in-out;
+}
+
+.btn-sm {
+    padding: .4rem .6rem;
+    font-size: .8rem;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: #2e59d9;
+    border-color: #2653d4;
+    box-shadow: 0 .25rem .5rem rgba(78,115,223,.4);
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    border-width: 2px;
+    font-weight: 600;
+}
+
+.btn-icon-split {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.btn-icon-split .icon {
+    background: rgba(0,0,0,.1);
+    padding: .5rem .75rem;
+    margin-right: .5rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-group-sm > .btn,
+.btn-group-sm .btn {
+    border-radius: 0;
+}
+
+.btn-group-sm > .btn:first-child,
+.btn-group-sm .btn:first-child {
+    border-top-left-radius: .35rem;
+    border-bottom-left-radius: .35rem;
+}
+
+.btn-group-sm > .btn:last-child,
+.btn-group-sm .btn:last-child {
+    border-top-right-radius: .35rem;
+    border-bottom-right-radius: .35rem;
+}
+
+/* === Alertas === */
+.alert {
+    border-radius: .5rem;
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.alert i {
+    flex-shrink: 0;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+}
+
+/* === Formularios === */
+.form-control,
+.form-control-sm {
+    border-radius: .35rem;
+    border: 1px solid #d1d3e2;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.form-control:focus,
+.form-control-sm:focus {
+    border-color: #bac8f3;
+    box-shadow: 0 0 0 0.2rem rgba(78,115,223,.25);
+}
+
+.input-group-text {
+    border: 1px solid #d1d3e2;
+    background-color: #f8f9fc;
+}
+
+.border-left-0 {
+    border-left: 0 !important;
+}
+
+.border-right-0 {
+    border-right: 0 !important;
+}
+
+/* === Animaciones === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* === Responsivo === */
+@media (max-width: 768px) {
+    .btn-icon-split .text {
+        display: none;
+    }
+    
+    .table {
+        font-size: 0.8rem;
+    }
+    
+    .table thead th {
+        font-size: 0.7rem;
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+}
+
+/* === Utilidades === */
+.shadow-sm {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.text-gray-300 {
+    color: #dddfeb !important;
+}
